@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!--
+  ESTO ES UNA BROMA INOFENSIVA del Día de los Santos Inocentes (28 de diciembre, España).
+  No hay ningún hackeo: todo lo que se ve es texto y animación inventados.
+  La página no pide permisos, no guarda nada, no hace peticiones de red
+  y no recoge ni envía ningún dato. El código completo está en script.js.
+-->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <!-- El propio navegador bloquea cualquier conexión: solo se cargan style.css y script.js -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#ffc93c">
+
+  <title>Consigue tus 100 € de regalo</title>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Consigue tus 100 € de regalo">
+  <meta property="og:description" content="Ábrelo desde el móvil para verlo.">
+
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-phase="hook">
+
+  <!-- Lluvia de caracteres (fases 1 a 3) -->
+  <canvas id="matrix" aria-hidden="true"></canvas>
+
+  <main id="stage">
+
+    <!-- FASE 0: gancho -->
+    <section class="screen hook" data-screen="hook">
+      <p class="hook-gift" aria-hidden="true">🎁</p>
+      <h1>Consigue tus 100&nbsp;€ de regalo</h1>
+      <button type="button" class="btn" id="claim">Reclamar</button>
+      <noscript><p>Era una broma del Día de los Santos Inocentes. No ha pasado nada.</p></noscript>
+    </section>
+
+    <!-- FASE 1: intrusión -->
+    <section class="screen intrusion" data-screen="intrusion" hidden>
+      <div id="terminal" class="terminal"></div>
+    </section>
+
+    <!-- FASE 2: robo de datos simulado -->
+    <section class="screen theft" data-screen="theft" hidden>
+      <div class="theft-top">
+        <div class="radar" aria-hidden="true">
+          <pre class="radar-map">. . : : . . . .
+. : # # : . . :
+: # # # # : . .
+. : # # : . # :
+. . : # . : # #
+: . . : # # # :
+. . : . : # : .
+. . . . . : . .</pre>
+          <span class="radar-sweep"></span>
+          <span class="blip blip-a"></span>
+          <span class="blip blip-b"></span>
+          <span class="blip blip-c"></span>
+        </div>
+        <div class="counter">
+          <strong id="files">0</strong>
+          <span>archivos copiados</span>
+          <span id="fake-ip"></span>
+        </div>
+      </div>
+      <ul id="tasks" class="tasks"></ul>
+      <div id="log" class="log" aria-hidden="true"></div>
+    </section>
+
+    <!-- FASE 3: pánico -->
+    <section class="screen panic" data-screen="panic" hidden>
+      <div class="panic-flash" aria-hidden="true"></div>
+      <div class="panic-body">
+        <h2 class="glitch" data-text="SISTEMA COMPROMETIDO">SISTEMA COMPROMETIDO</h2>
+        <p>Borrado total en</p>
+        <p id="countdown" class="countdown">10:00</p>
+      </div>
+      <div id="popups" class="popups" aria-hidden="true"></div>
+    </section>
+
+    <!-- FASE 4: revelación -->
+    <section class="screen reveal" data-screen="reveal" hidden>
+      <div class="reveal-body">
+        <h1 id="reveal-title" tabindex="-1"><span class="reveal-face">😄</span> ¡Era una broma! ¡Feliz Día de los Santos Inocentes!</h1>
+        <p>No ha pasado nada: tu móvil está perfectamente y no se ha accedido a ningún dato. Pero que no se te olvide: no confíes en enlaces sospechosos, aunque lleguen por WhatsApp de un conocido y prometan regalos o dinero. Ante la duda, no pulses.</p>
+        <ul class="tips">
+          <li>Desconfía de los premios y regalos que no esperabas.</li>
+          <li>No escribas tus datos en webs que no conoces.</li>
+          <li>Si te llega algo raro, pregunta por otro canal a quien te lo envía.</li>
+        </ul>
+        <button type="button" class="btn" id="replay">Volver a verlo</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Salida rápida: tocar 3 veces seguidas la pantalla lleva a la revelación. -->
+</body>
+</html>
