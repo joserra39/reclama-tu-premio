@@ -16,7 +16,7 @@
   const TIMELINE = [
     ['intrusion', 0],
     ['theft', 10000],
-    ['panic', 35000],
+    ['panic', 30000],
     ['reveal', 60000]
   ];
   const DURATION = 60000;
@@ -333,7 +333,7 @@
         bar.append(fill);
         row.append(name, percent);
         li.append(row, bar);
-        return { li, percent, fill, start: i * 5000, length: rand(5500, 7500), value: -1 };
+        return { li, percent, fill, start: i * 4500, length: rand(3000, 4200), value: -1 };
       });
       list.replaceChildren(...tasks.map((task) => task.li));
       log.replaceChildren();
