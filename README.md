@@ -43,4 +43,4 @@ Los tiempos de cada fase están en `TIMELINE`, al principio de `script.js`.
 
 ## Compatibilidad
 
-Pensado para Chrome en Android y Safari en iOS. En iPhone no hay vibración, porque Safari no la ofrece, y el modo silencio puede callar la alarma.
+Pensado para Chrome en Android y Safari en iOS. Al pulsar «Reclamar» se pone a pantalla completa donde el navegador lo permite, y sale sola en la revelación. En iPhone puede no haber pantalla completa ni vibración, porque dependen de lo que ofrezca Safari, y el modo silencio puede callar la alarma.

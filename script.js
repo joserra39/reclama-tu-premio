@@ -15,8 +15,8 @@
   // Instante (ms desde "Reclamar") en que empieza cada fase
   const TIMELINE = [
     ['intrusion', 0],
-    ['theft', 15000],
-    ['panic', 40000],
+    ['theft', 10000],
+    ['panic', 35000],
     ['reveal', 60000]
   ];
   const DURATION = 60000;
@@ -169,6 +169,31 @@
     }
   };
 
+  // ---------- Pantalla completa ----------
+
+  const fullscreen = {
+    wanted: false,
+    /** Debe llamarse dentro de un toque. Si no está disponible (iPhone), no pasa nada. */
+    async on() {
+      this.wanted = true;
+      try {
+        const root = document.documentElement;
+        const request = root.requestFullscreen || root.webkitRequestFullscreen;
+        if (!request) return;
+        await request.call(root, { navigationUI: 'hide' });
+        // Puede haber terminado la broma mientras se activaba
+        if (!this.wanted) this.off();
+      } catch (e) { /* no disponible o denegada */ }
+    },
+    async off() {
+      this.wanted = false;
+      try {
+        if (!(document.fullscreenElement || document.webkitFullscreenElement)) return;
+        await (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      } catch (e) { /* ya se había salido */ }
+    }
+  };
+
   // ---------- Lluvia de caracteres ----------
 
   function startMatrix(scope) {
@@ -261,7 +286,7 @@
     intrusion(scope) {
       const terminal = $('terminal');
       const lines = introLines();
-      const slot = 14000 / lines.length; // cada línea tiene el mismo hueco
+      const slot = 9200 / lines.length;  // cada línea tiene el mismo hueco
       const typing = slot * 0.6;         // y se escribe en el 60% de él
       let current = -1;
       let node = null;
@@ -427,8 +452,10 @@
     runScope = createScope();
     startedAt = performance.now();
     sound.start();
+    fullscreen.on();
     wake.on();
     runScope.onCleanup(() => {
+      fullscreen.off();
       sound.stop();
       vibrate(0);
       wake.off();
