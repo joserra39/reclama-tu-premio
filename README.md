@@ -25,6 +25,8 @@ Compártelo con gente que conozcas y que vaya a tomárselo bien. Evítalo con pe
 3. En **Source** elige **Deploy from a branch**, rama `main` y carpeta `/ (root)`. Guarda.
 4. En un par de minutos estará en `https://<tu-usuario>.github.io/reclama-tu-premio/`.
 
+Si lo publicas en otra dirección, cambia `og:url` y `og:image` en `index.html`: la vista previa necesita la URL completa.
+
 No hay build ni dependencias. Para verlo en local basta con abrir `index.html`.
 
 ## Archivos
@@ -34,6 +36,7 @@ No hay build ni dependencias. Para verlo en local basta con abrir `index.html`.
 | `index.html` | Las cinco pantallas y los metadatos |
 | `style.css` | Estilos y animaciones |
 | `script.js` | Máquina de estados, canvas, sonido y vibración |
+| `preview.png` | Imagen de la vista previa al compartir el enlace |
 | `.nojekyll` | Evita que GitHub Pages procese el sitio con Jekyll |
 
 Los tiempos de cada fase están en `TIMELINE`, al principio de `script.js`.
